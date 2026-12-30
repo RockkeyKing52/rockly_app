@@ -13,13 +13,15 @@ a{color:var(--link)}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:1.8rem}
 </head>
 <body>
 <h1>Rockly Gizlilik Politikası</h1>
-<p>Son güncelleme: 23 Aralık 2026. Bu politika Rockly uygulaması ve geliştiricisi (Rockly Team) için geçerlidir. İletişim: <a href="mailto:rockkeyking52@gmail.com">rockkeyking52@gmail.com</a></p>
+<p>Son güncelleme: 30 Aralık 2026. Bu politika Rockly uygulaması ve geliştiricisi (Rockly Team) için geçerlidir. İletişim: <a href="mailto:rockkeyking52@gmail.com">rockkeyking52@gmail.com</a></p>
 <h2>Topladığımız veriler</h2>
 <ul>
 <li>Hesap: e-posta (Google ile girişte Google hesabının e-postası), kullanıcı adı, görünen ad, profil fotoğrafı, biyografi.</li>
-<li>İçerik: mesajlar, fotoğraflar, sesli notlar, stickerlar, tepkiler, anket ve çekiliş katılımları, sunucu bilgileri.</li>
+<li>İçerik: mesajlar, fotoğraflar, videolar, dosyalar, sesli notlar, stickerlar, tepkiler, anket ve çekiliş katılımları, sunucu bilgileri.</li>
 <li>Kullanım: arkadaş ve engel listesi, sunucu üyelikleri, roller, katılma tarihi, okundu ve “yazıyor” bilgisi, son aktiflik.</li>
 <li>Cihaz: cihaz adı, işletim sistemi, bildirim anahtarı.</li>
+<li>Yaklaşık konum: oturum güvenliği için IP adresinden tahmin edilen şehir ve ülke. Telefonunun konum iznini istemeyiz.</li>
+<li>Hata kayıtları: uygulama çöktüğünde hata ayrıntıları, cihaz modeli ve sürüm bilgileri (Firebase Crashlytics).</li>
 <li>Şikâyetler: yazdığın açıklama, eklediğin fotoğraflar, e-postan, uygulama ve Android sürümü.</li>
 </ul>
 <p>Kamera ve mikrofona yalnızca fotoğraf, sesli not veya görüşme için sen kullandığında erişilir.</p>
@@ -28,7 +30,10 @@ a{color:var(--link)}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:1.8rem}
 <h2>Kimlerle paylaşılır?</h2>
 <ul>
 <li>Profilin diğer kullanıcılara, içeriklerin sohbetin veya sunucunun üyelerine görünür.</li>
-<li>Google Firebase (giriş, veritabanı, bildirim) ve Supabase (bildirim gönderimi).</li>
+<li>Google Firebase (giriş, veritabanı, dosya saklama, bildirim, hata kayıtları).</li>
+<li>Supabase (bildirim gönderimi ve dosya erişimi).</li>
+<li>Cloudflare R2 (fotoğraf, video, dosya, sesli not ve sticker saklama).</li>
+<li>GeoJS (get.geojs.io): IP adresinden yaklaşık konum bulmak için.</li>
 <li>Sesli ve görüntülü aramalar için Google ve Cloudflare STUN sunucuları ile Metered (openrelay) aktarma sunucusu. Aramada IP adresin karşı tarafça görülebilir.</li>
 <li>Yasal zorunluluk halinde yetkili makamlar.</li>
 </ul>
@@ -39,12 +44,14 @@ a{color:var(--link)}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:1.8rem}
 <li>Giriş hesabın, e-posta ve kullanıcı adı kaydın, profil fotoğrafın ve biyografin.</li>
 <li>Özel sohbetlerin ve içindeki mesajlar (her iki taraf için).</li>
 <li>Oluşturduğun stickerlar, oturum kayıtların ve sunucu sıralaman.</li>
+<li>Gönderdiğin ve Cloudflare R2’de saklanan fotoğraf, video, dosya ve sesli notlar (sunucu kanallarındakiler dahil).</li>
 </ul>
 <h2>Neler kalır?</h2>
 <ul>
-<li><strong>Sunucu kanallarına gönderdiğin mesajlar, fotoğraflar, sesli notlar, tepkiler ve oylar silinmez.</strong> Profilin “Silinen Hesap” olarak görünür. Mesajın içine yazdığın kişisel bilgiler de kalır. İstemiyorsan hesabını silmeden önce bu mesajları sil.</li>
+<li><strong>Sunucu kanallarına gönderdiğin yazılı mesajlar ve tepkiler silinmez.</strong> Profilin “Silinen Hesap” olarak görünür. Mesajın içine yazdığın kişisel bilgiler de kalır. İstemiyorsan hesabını silmeden önce bu mesajları sil.</li>
 <li>Engelleme içeren özel sohbetler, diğer taraf için saklanır.</li>
-<li>Askıya alınmış sunuculardaki üyelik kaydın, yaptığın şikâyetler ve sunucu işlem kayıtları.</li>
+<li>Uygulamanın eski sürümlerinde mesajın içine gömülü kaydedilmiş fotoğraflar.</li>
+<li>Askıya alınmış sunuculardaki üyelik kaydın ve anket oyların, yaptığın şikâyetler ve sunucu işlem kayıtları.</li>
 <li>Bildirim adresi (cihaz anahtarı) kaydı, sen talep edene kadar kalabilir.</li>
 </ul>
 <h2>Hakların</h2>
