@@ -1,475 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rockly - Sohbet Et, Topluluklara Katıl, Eğlen</title>
-    <style>
-        :root {
-            --bg-gradient: radial-gradient(circle at top, #2a0a4a 0%, #050505 80%);
-            --card-bg: rgba(15, 15, 20, 0.65);
-            --card-border: rgba(212, 98, 255, 0.25);
-            --text-main: #ffffff;
-            --text-sub: #b3b3b3;
-            --neon-accent: #d462ff;
-            --btn-gradient: linear-gradient(45deg, #9b27df, #d462ff);
-            --shadow-color: rgba(212, 98, 255, 0.2);
-            --inner-box: rgba(0, 0, 0, 0.4);
-        }
-
-        body.light-mode {
-            --bg-gradient: radial-gradient(circle at top, #f3e8ff 0%, #e9d5ff 100%);
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --card-border: rgba(155, 39, 223, 0.3);
-            --text-main: #1e112a;
-            --text-sub: #4b385c;
-            --neon-accent: #8b00e6;
-            --btn-gradient: linear-gradient(45deg, #7c3aed, #a855f7);
-            --shadow-color: rgba(124, 58, 237, 0.15);
-            --inner-box: rgba(255, 255, 255, 0.6);
-        }
-
-        * { box-sizing: border-box; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-
-        body { 
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            text-align: center; 
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main); 
-            margin: 0; 
-            padding: 0;
-            min-height: 100vh;
-        }
-
-        /* Sağ Üst Sabit Tema Butonu */
-        .theme-toggle-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-        }
-
-        .theme-toggle-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 10px 18px;
-            border-radius: 30px;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px var(--shadow-color);
-        }
-
-        .theme-toggle-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .container { 
-            max-width: 750px; 
-            width: 90%;
-            margin: 60px auto 40px auto; 
-            background: var(--card-bg); 
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            padding: 45px 30px; 
-            border-radius: 28px; 
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--shadow-color); 
-            border: 1px solid var(--card-border); 
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        .app-icon {
-            width: 100%;
-            max-width: 220px;
-            height: auto;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 0 30px var(--shadow-color);
-            animation: float 3.5s ease-in-out infinite;
-            object-fit: contain;
-        }
-
-        .app-logo {
-            max-width: 200px;
-            margin-bottom: 15px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(212, 98, 255, 0.15);
-            border: 1px solid var(--neon-accent);
-            color: var(--neon-accent);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            font-size: 28px;
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-
-        p { 
-            color: var(--text-sub); 
-            line-height: 1.7; 
-            font-size: 16px; 
-            margin-bottom: 25px; 
-            padding: 0 10px;
-        }
-
-        /* Sunucu Davet Kartı (Linkten Tıklanınca Açılır) */
-        .invite-card {
-            display: none;
-            background: var(--inner-box);
-            border: 2px solid var(--neon-accent);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 0 20px var(--shadow-color);
-        }
-
-        .invite-card h2 {
-            margin: 0 0 10px 0;
-            color: var(--neon-accent);
-            font-size: 22px;
-        }
-
-        .code-badge {
-            background: rgba(212, 98, 255, 0.2);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 18px;
-            color: var(--text-main);
-            border: 1px dashed var(--neon-accent);
-        }
-
-        /* İndirme & Aç Butonları */
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .download-btn, .open-app-btn { 
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: var(--btn-gradient);
-            color: #ffffff; 
-            padding: 16px 36px; 
-            text-decoration: none; 
-            font-size: 17px; 
-            border-radius: 50px; 
-            transition: all 0.3s ease; 
-            font-weight: bold; 
-            border: none;
-            box-shadow: 0 10px 25px rgba(155, 39, 223, 0.4);
-            width: 100%;
-            max-width: 360px;
-        }
-
-        .download-btn {
-            animation: pulse 2.5s infinite;
-        }
-
-        .open-app-btn {
-            background: #10b981;
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-            display: none; /* JS ile link varsa gösterilecek */
-        }
-
-        .download-btn:hover, .open-app-btn:hover { 
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 15px 30px var(--shadow-color);
-            animation: none;
-        }
-
-        .note { 
-            font-size: 13px; 
-            color: var(--text-sub); 
-            margin-top: 25px; 
-            padding: 15px;
-            background: var(--inner-box);
-            border-radius: 12px;
-            border-left: 4px solid var(--neon-accent);
-            text-align: left;
-        }
-
-        /* Tanıtım ve Özellikler Izgarası */
-        .features-section {
-            margin-top: 50px;
-            text-align: left;
-        }
-
-        .section-title {
-            font-size: 22px;
-            color: var(--neon-accent);
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: var(--inner-box);
-            padding: 22px;
-            border-radius: 18px;
-            border: 1px solid var(--card-border);
-        }
-
-        .feature-card h3 {
-            margin-top: 0;
-            color: var(--text-main);
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .feature-card p {
-            padding: 0;
-            margin-bottom: 0;
-            font-size: 14px;
-        }
-
-        /* İnteraktif Arayüz Önizleme Görseli (CSS Mockup) */
-        .mockup-card {
-            margin-top: 35px;
-            background: var(--inner-box);
-            border-radius: 18px;
-            padding: 20px;
-            border: 1px solid var(--card-border);
-            text-align: left;
-        }
-
-        .chat-bubble {
-            background: rgba(212, 98, 255, 0.15);
-            border: 1px solid var(--card-border);
-            padding: 12px 16px;
-            border-radius: 15px 15px 15px 0px;
-            margin-bottom: 12px;
-            max-width: 85%;
-            font-size: 14px;
-            color: var(--text-main);
-        }
-
-        .chat-bubble.reply {
-            background: var(--btn-gradient);
-            color: #fff;
-            border-radius: 15px 15px 0px 15px;
-            margin-left: auto;
-        }
-
-        /* Alt Bilgi & Yasal Ekran */
-        .footer-legal {
-            margin-top: 45px;
-            padding-top: 30px;
-            border-top: 1px solid var(--card-border);
-            text-align: left;
-        }
-
-        .legal-title {
-            font-size: 18px;
-            color: var(--neon-accent);
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
-
-        .legal-text {
-            font-size: 13px;
-            color: var(--text-sub);
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-
-        .contact-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: var(--inner-box);
-            border-radius: 12px;
-            font-size: 14px;
-            color: var(--text-main);
-        }
-
-        .contact-box a {
-            color: var(--neon-accent);
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(212, 98, 255, 0.5); }
-            70% { box-shadow: 0 0 0 15px rgba(212, 98, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 98, 255, 0); }
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0920" />
+  <meta name="description" content="Rockly ile arkadaşlarınla sohbet et, topluluğunu kur ve kendi alanını yarat." />
+  <title>Rockly - Konuş, Oyna, Takıl</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon.png" />
+  <meta property="og:site_name" content="Rockly" />
+  <meta property="og:title" content="Rockly - Konuş, Oyna, Takıl" />
+  <meta property="og:description" content="Rockly ile arkadaşlarınla sohbet et, topluluğunu kur ve kendi alanını yarat." />
+  <meta property="og:image" content="https://rockly.derle.link/assets/favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Rockly",
+    "alternateName": ["Rockly"],
+    "url": "https://rockly.derle.link/"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="#anasayfa" aria-label="Rockly ana sayfa"><span class="brand-mark">R</span>rockly<span class="brand-dot">.</span></a>
+    <nav aria-label="Ana menü"><a href="#ozellikler">Özellikler</a><a href="#topluluk">Topluluk</a><a href="#indirme">İndirme</a></nav>
+    <div class="top-actions"><button class="language-toggle" id="language-toggle" type="button" aria-label="Change language">EN</button><a class="nav-download" href="#indirme">Rockly’yi keşfet <span aria-hidden="true">↗</span></a></div>
+  </header>
 
-    <!-- Sağ Üst Koyu / Açık Tema Değiştirme Butonu -->
-    <div class="theme-toggle-container">
-        <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">
-            <span id="themeIcon">🌙</span> <span id="themeText">Açık Mod</span>
-        </button>
-    </div>
-
-    <div class="container">
-        <!-- Simge & Logo -->
-        <img src="1000087159.png" alt="Rockly Simge" class="app-icon">
-        <br>
-
-        <!-- Sürüm Rozeti -->
-        <div class="badge">SÜRÜM v4.0</div>
-
-        <!-- Sunucu Davet Alanı (Sadece linkle gelindiyse görünür) -->
-        <div class="invite-card" id="inviteCard">
-            <h2>🎉 Sunucu Daveti!</h2>
-            <p>Seni Rockly üzerinde bir sunucuya davet ettiler.</p>
-            <p style="margin-bottom: 0;">Davet Kodu: <span class="code-badge" id="serverCodeDisplay">-</span></p>
+  <main>
+    <section class="hero" id="anasayfa">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> Sohbetin yeni adresi</span>
+        <h1>Bir araya gel.<br /><span>Kendi ritmini</span> bul.</h1>
+        <p>Özel sohbetlerden topluluk sunucularına, arkadaşlarınla iletişim kurmanın en keyifli yolu Rockly’de. Sohbet başlasın! ✨</p>
+        <div class="hero-actions"><a class="button button-primary" href="#indirme">💜 Rockly’yi indir <span aria-hidden="true">→</span></a><a class="text-link" href="#ozellikler">Neler yapabilirsin? <span aria-hidden="true">↓</span></a></div>
+        <div class="social-proof"><div class="avatar-stack" aria-hidden="true"><span>🎮</span><span>🎨</span><span>🎧</span></div><span><strong>Kendi topluluğunu kur.</strong><br />En güzel sohbetler burada başlar.</span></div>
+      </div>
+      <div class="chat-wrap" aria-label="Rockly sohbet ekranı örneği">
+        <div class="glow"></div>
+        <div class="chat-window">
+          <aside class="server-rail" aria-label="Sunucular"><span class="rail-logo">R</span><span class="rail-divider"></span><span class="server-icon active">🎮</span><span class="server-icon">🎨</span><span class="server-icon">🎵</span><span class="server-add">＋</span></aside>
+          <div class="chat-content">
+            <div class="chat-top"><div><span class="channel-hash">#</span> genel-sohbet</div><span class="online-label"><i></i> 24 çevrimiçi</span></div>
+            <div class="server-heading"><span>🌙</span><div><strong>Gece Tayfası</strong><small>Bu akşamın buluşma noktası</small></div><span class="heading-menu">•••</span></div>
+            <div class="channel"><span>#</span> genel-sohbet <span class="channel-count">12</span></div><div class="channel"><span>#</span> oyun-odası</div><div class="channel"><span>♫</span> müzik-kulübü</div>
+            <div class="divider-label"><span>BUGÜN</span></div>
+            <article class="chat-message"><span class="user-avatar avatar-purple">M</span><div><div class="message-meta"><strong>mert</strong><span>20:41</span><span class="role-tag">Kaptan</span></div><p>Herkes burada mı? Akşam oyun planı hazır! 🎮</p><div class="reaction">🔥 <span>4</span></div></div></article>
+            <article class="chat-message"><span class="user-avatar avatar-pink">L</span><div><div class="message-meta"><strong>lina</strong><span>20:42</span></div><p>Ben hazırım! ✨ Bu kez kazanıyoruz bence 😄</p><div class="reaction">💜 <span>3</span></div></div></article>
+            <div class="typing"><span></span><span></span><span></span> biri yazıyor</div>
+            <div class="message-input"><span>＋</span><span># genel-sohbet kanalına mesaj gönder</span><span class="input-emoji">☺</span></div>
+          </div>
         </div>
+        <div class="float-card float-top"><span>✦</span><div><strong>Senin alanın.</strong><small>Senin kuralların.</small></div></div>
+        <div class="float-card float-bottom"><span class="online-dot"></span><div><strong>Topluluğun burada</strong><small>Arkadaşların seni bekliyor 💜</small></div></div>
+      </div>
+    </section>
 
-        <h1>Sohbet Et, Konuş, Eğlen</h1>
-        <p>Sınırları kaldıran, yepyeni bir sosyal alan. Rockly ile arkadaşlarınızla veya topluluklarınızla kesintisiz, hızlı ve güvenli bir şekilde iletişim kurun.</p>
+    <section class="features section" id="ozellikler">
+      <div class="section-heading"><span class="eyebrow">ROCKLY’DE NELER VAR?</span><h2>Sohbetin <span>her hali.</span></h2><p>Yakın arkadaşınla iki laf et ya da kocaman bir topluluğa ev sahipliği yap.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon pink">💌</span><h3>Özel sohbetler</h3><p>Arkadaşlarınla bire bir konuş, mesajlarını paylaş ve sohbeti kaldığı yerden sürdür.</p><span class="feature-arrow">↗</span></article>
+        <article class="feature-card"><span class="feature-icon violet">🏠</span><h3>Kendi sunucun</h3><p>Topluluğunu bir araya getir. Sunucunu sana özel kanallar ve bir isimle şekillendir.</p><span class="feature-arrow">↗</span></article>
+        <article class="feature-card"><span class="feature-icon blue">#️⃣</span><h3>Kanallar ve roller</h3><p>Konuları ayrı kanallarda toparla; rol ve izinlerle herkesin yerini belirle.</p><span class="feature-arrow">↗</span></article>
+        <article class="feature-card"><span class="feature-icon gold">🛡️</span><h3>Kontrol sende</h3><p>İzinleri düzenle, moderatörlerini seç ve topluluğuna uygun bir alan oluştur.</p><span class="feature-arrow">↗</span></article>
+      </div>
+    </section>
 
-        <!-- Buton Grubu -->
-        <div class="btn-group">
-            <!-- Uygulamayı Aç Butonu (Sadece Davet Linklerinde Görünür) -->
-            <a id="openAppBtn" href="#" class="open-app-btn">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                Sunucuyu Uygulamada Aç
-            </a>
+    <section class="moments section" aria-label="Rockly ile sohbet etmenin yolları">
+      <div class="moments-heading"><span class="eyebrow">HER ANINA EŞLİK EDER</span><h2>Yaz, paylaş, <span>birlikte ol.</span></h2></div>
+      <div class="moment-grid">
+        <article class="moment-card moment-chat"><div class="moment-topline"><span class="moment-icon">💬</span><span class="moment-status"><i></i> Şimdi aktif</span></div><h3>Sohbet kaldığı yerden.</h3><p>Arkadaşlarına yaz, anında cevaplaş. Güzel bir sohbet için doğru zaman yok.</p><div class="bubble bubble-left">Bugün ne oynuyoruz? 🎮</div><div class="bubble bubble-right">Siz seçin, ben varım ✨</div></article>
+        <article class="moment-card moment-voice"><div class="moment-topline"><span class="moment-icon">🎙️</span><span class="voice-live"><i></i> SES KANALI</span></div><h3>Aynı odadaymış gibi.</h3><p>Ekibinle buluş, sohbete katıl ve birlikte geçirdiğiniz anların tadını çıkar.</p><div class="voice-people"><span>🧑🏻‍🎤</span><span>👩🏽‍🚀</span><span>🧑🏼‍🎨</span><span class="voice-plus">+2</span></div><div class="voice-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="voice-caption">Gece Tayfası · 5 kişi bağlı</span></article>
+        <article class="moment-card moment-server"><div class="moment-topline"><span class="moment-icon">✦</span><span class="permission-chip">ROLLER · İZİNLER</span></div><h3>Topluluğun, kuralların.</h3><p>Kanallarını düzenle, rolleri belirle ve topluluğuna özel bir alan kur.</p><div class="role-list"><span><i class="role-orb role-admin"></i> Kurucu <b>Tüm izinler</b></span><span><i class="role-orb role-mod"></i> Moderatör <b>Yönetim</b></span><span><i class="role-orb role-member"></i> Üye <b>Sohbet</b></span></div></article>
+      </div>
+    </section>
 
-            <!-- İndirme Butonu (Her zaman en son sürümü indirir) -->
-            <a href="https://github.com/RockkeyKing52/rockly_app/releases/latest/download/rockly.apk" class="download-btn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.4158.4158 0 0 0-.1521-.5676.4162.4162 0 0 0-.5676.1521l-2.0221 3.503C15.549 8.2435 13.821 7.8427 12 7.8427c-1.821 0-3.549.4008-5.1371 1.1077L4.8408 5.4475a.4162.4162 0 0 0-.5676-.1521.4158.4158 0 0 0-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"></path></svg>
-                Android İçin Rockly İndir
-            </a>
-        </div>
+    <section class="showcase section" aria-labelledby="showcase-title">
+      <div class="showcase-heading"><span class="eyebrow">SOHBETİN ÖTESİNDE</span><h2 id="showcase-title">Her şey <span>yerli yerinde.</span></h2><p>Görüntülü buluşmalardan topluluk otomasyonlarına, birlikte olmanın daha fazla yolu.</p></div>
+      <div class="showcase-grid">
+        <article class="showcase-visual-card media-showcase"><div class="showcase-copy"><span class="eyebrow">ANLARI PAYLAŞ</span><h3>Yüz yüze gibi.<br />Yan yana gibi.</h3><p>Sesli ve görüntülü sohbetle buluş; fotoğraf, video ve medyalarını paylaş.</p><div class="showcase-pills"><span>📷 Görüntülü</span><span>🎙️ Sesli</span><span>🖼️ Medya</span></div></div><img class="media-art" src="assets/rockly-moments.svg" alt="Rockly'de görüntülü sohbette buluşan arkadaşlar ve mesaj paylaşımı" loading="lazy" /></article>
+        <article class="showcase-visual-card automation-showcase"><div class="showcase-copy"><span class="eyebrow">TOPLULUĞUNA ÖZEL</span><h3>Karşılama hazır.<br />Düzen hep yerinde.</h3><p>Otomasyonla giriş-çıkış bildirimlerini ve karşılama kanalını topluluğuna göre ayarla.</p></div><div class="automation-ui"><div class="automation-title"><span>✦</span> Sunucu otomasyonu <span class="toggle-on">AÇIK</span></div><div class="automation-row"><span class="automation-emoji">👋</span><span><b>Yeni üyeyi karşıla</b><small># hoş-geldin kanalına</small></span><span class="checkmark">✓</span></div><div class="automation-row"><span class="automation-emoji">🚪</span><span><b>Üye ayrıldığında</b><small># sunucu-günlüğü kanalına</small></span><span class="checkmark">✓</span></div><div class="automation-foot"><i></i> İki otomasyon etkin</div></div></article>
+        <article class="showcase-visual-card theme-showcase"><div class="showcase-copy"><span class="eyebrow">TAM SENİN TARZIN</span><h3>Ruh haline<br />uygun bir tema.</h3><p>Sunucunun görünümünü kendi renklerin ve atmosferinle özelleştir.</p></div><div class="theme-picker"><div class="theme-preview theme-night"><span>🌙</span><small>Gece modu</small><i></i><i></i><i></i></div><div class="theme-preview theme-aurora"><span>🌌</span><small>Kutup ışıkları</small><i></i><i></i><i></i></div><div class="theme-preview theme-berry"><span>🍇</span><small>Orman meyvesi</small><i></i><i></i><i></i></div></div></article>
+        <article class="showcase-visual-card poll-showcase"><div class="showcase-copy"><span class="eyebrow">HERKESİN FİKRİ VAR</span><h3>Kararı birlikte verin.</h3><p>Anket aç, oyları topla; sohbete sticker’larla renk kat.</p></div><div class="poll-ui"><div class="poll-question"><span>📊</span><b>Bu akşam ne oynuyoruz?</b><span class="poll-count">12 oy</span></div><div class="poll-option"><span>🌠</span><span>Uzay macerası</span><i style="--vote:66%"></i><b>8</b></div><div class="poll-option"><span>🧩</span><span>Bulmaca gecesi</span><i style="--vote:33%"></i><b>4</b></div><div class="sticker-row"><span>✨</span><span>😎</span><span>💜</span><span>🎉</span><small>sticker zamanı!</small></div></div></article>
+        <article class="showcase-visual-card privacy-showcase"><div class="showcase-copy"><span class="eyebrow">GÜVENLİ ALAN, SENİN KONTROLÜNDE</span><h3>Gizliliğin sana ait.</h3><p>Gizlilik ve güvenlik ayarlarını düzenle; hesabın ve sohbetlerin için tercihlerini belirle.</p></div><div class="privacy-ui"><div class="privacy-heading"><span>🛡️</span><span><b>Güvenlik merkezi</b><small>Hesap tercihlerin</small></span><span class="privacy-lock">🔒</span></div><div class="privacy-row"><span><i class="privacy-toggle is-on"></i> Güvenli mesajlar</span><b>Açık</b></div><div class="privacy-row"><span><i class="privacy-toggle is-on"></i> Davet tercihleri</span><b>Seçili kişiler</b></div><div class="privacy-row"><span><i class="privacy-toggle"></i> Çevrimiçi durumunu göster</span><b>Kapalı</b></div></div></article>
+      </div>
+    </section>
+    <section class="join section" aria-label="Sunucuları keşfet ve topluluğa katıl"><div class="join-card"><div class="join-copy"><span class="eyebrow">YENİ BİR TOPLULUK, TEK DOKUNUŞ UZAĞINDA</span><h2>Yerini bul.<br /><span>Sohbete katıl.</span></h2><p>Sunucuları keşfet; davetle ya da bir bağlantıyla yeni topluluklara kolayca katıl.</p><a class="button button-secondary" href="#indirme">Rockly’yi keşfet <span aria-hidden="true">→</span></a></div><div class="discover-ui"><div class="discover-top"><span>✦ Keşfet</span><span>⌕ <small>Sunucu ara...</small></span></div><div class="discover-server"><span class="discover-icon discover-purple">🎮</span><span><b>Oyun Molası</b><small>🎮 Oyun · 1,2 bin üye</small></span><span class="join-label">Keşfet ↗</span></div><div class="discover-server"><span class="discover-icon discover-pink">🎨</span><span><b>Yaratıcı Köşe</b><small>🎨 Tasarım · 846 üye</small></span><span class="join-label">Davetle ↗</span></div><div class="discover-server"><span class="discover-icon discover-blue">🎵</span><span><b>Gece Radyosu</b><small>🎧 Müzik · 2,4 bin üye</small></span><span class="join-label">Bağlantıyla ↗</span></div></div></div></section>
 
-        <!-- Kurulum Notu -->
-        <p class="note"><b>Kurulum Notu:</b> Uygulamayı yükleyebilmek için telefon ayarlarından <i>"Bilinmeyen kaynaklardan yüklemeye izin ver"</i> seçeneğini aktif etmeniz gerekebilir.</p>
+    <section class="community section" id="topluluk"><div class="community-card"><div class="community-copy"><span class="eyebrow">BİRLİKTE DAHA GÜZEL</span><h2>Sohbet için<br /><span>bir sebep yeter.</span></h2><p>Oyun ekibini topla, ortak ilgi alanlarını paylaş ya da sadece arkadaşlarına ses ver. Rockly’de her topluluğun kendine ait bir yeri var. 🎧</p><a class="button button-secondary" href="#indirme">Sen de aramıza katıl <span aria-hidden="true">→</span></a></div><div class="community-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="community-emoji">💬</div><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="orbit-tag tag-one">🎮 Oyun ekibi</span><span class="orbit-tag tag-two">💜 Yakın arkadaşlar</span><span class="orbit-tag tag-three">✨ Senin topluluğun</span></div></div></section>
 
-        <!-- Arayüz Önizleme Simülasyonu -->
-        <div class="mockup-card">
-            <div style="font-size: 12px; color: var(--neon-accent); margin-bottom: 12px; font-weight: bold;">💬 ANLIK CANLI SOHBET ÖNİZLEMESİ</div>
-            <div class="chat-bubble">Rockly sunucusuna hoş geldin! Sohbet Odaları yayında 🎉</div>
-            <div class="chat-bubble reply">Harika! Özel mesajlar ve sunucular çok hızlı çalışıyor ⚡</div>
-        </div>
+    <section class="workflow section" aria-labelledby="workflow-title">
+      <div class="workflow-heading"><span class="eyebrow">TOPLULUĞUN BÜYÜDÜKÇE</span><h2 id="workflow-title">Yönetmek de <span>kolaylaşır.</span></h2><p>İlk davetten yeni üyelere kadar sunucundaki düzen adım adım senin elinde.</p></div>
+      <div class="workflow-grid">
+        <article class="workflow-card"><span class="step-no">01</span><span class="step-icon">✉️</span><h3>Bir davet gönder</h3><p>Arkadaşlarını özel davetle çağır veya sunucunun bağlantısını paylaş.</p><div class="mini-link"><span>rockly.app/invite/gece</span><b>⧉</b></div></article>
+        <article class="workflow-card"><span class="step-no">02</span><span class="step-icon">🧭</span><h3>Alanını düzenle</h3><p>Sohbet ve ses odalarını konulara göre ayır; karşılama kanalını belirle.</p><div class="mini-channels"><span># genel</span><span># tanışma</span><span>◖◗ Oyun odası</span></div></article>
+        <article class="workflow-card"><span class="step-no">03</span><span class="step-icon">🛡️</span><h3>Rolleri dağıt</h3><p>Kurucu, yetkili ve üye rollerine uygun erişim ve izinleri tanımla.</p><div class="mini-roles"><span>✦ Kurucu</span><span>◆ Yetkili</span><span>● Üye</span></div></article>
+        <article class="workflow-card"><span class="step-no">04</span><span class="step-icon">🎉</span><h3>Karşılamayı otomatikleştir</h3><p>Yeni üyeleri karşıla, ayrılanları duyur ve günlük işlerini otomasyona bırak.</p><div class="mini-welcome"><span>👋</span><span>Hoş geldin, yeni arkadaş!</span><i>✓</i></div></article>
+      </div>
+    </section>
 
-        <!-- Tanıtım Özellikleri -->
-        <div class="features-section">
-            <div class="section-title">Neden Rockly?</div>
-            <div class="grid">
-                <div class="feature-card">
-                    <h3>💬 Özel Sohbetler</h3>
-                    <p>Birebir mesajlaşma ile arkadaşlarınızla anında bağlantı kurun, güvenli şekilde sohbet edin.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🌐 Sunucu Sohbetleri</h3>
-                    <p>Kendi topluluğunuzu veya sunucunuzu oluşturun, oda kanallarında arkadaşlarınızla bir araya gelin.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>✨ Kullanımı Tamamen Ücretsiz</h3>
-                    <p>Rockly'nin genel kullanımı ve temel sohbet olanakları tamamen ücretsizdir. Kısıtlama olmadan kullanın.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🚀 Hızlı ve Hafif</h3>
-                    <p>Düşük veri kullanımı ve optimize edilmiş altyapısı sayesinde mesajlarınız anında iletilir.</p>
-                </div>
-            </div>
-        </div>
+    <section class="rooms section" aria-labelledby="rooms-title">
+      <div class="rooms-copy"><span class="eyebrow">TEK SUNUCU, BİRÇOK BULUŞMA</span><h2 id="rooms-title">Herkese göre<br /><span>bir oda var.</span></h2><p>Bir kanal sohbet için, diğeri sesli buluşma için. Konuları birbirine karıştırmadan, herkesin kendine uygun köşesi olsun.</p><a class="text-link" href="#indirme">Kendi sunucunu kur <span>→</span></a></div>
+      <div class="room-board"><div class="room-header"><span>🌙</span><span><b>Gece Tayfası</b><small>Sunucu kanalları</small></span><span class="room-dots">•••</span></div><div class="room-category">⌄ &nbsp; SOHBET ODALARI <span>＋</span></div><div class="room-line selected"><span>#</span> genel-sohbet <i>3</i></div><div class="room-line"><span>#</span> tanışma-ve-karşılama</div><div class="room-line"><span>#</span> fotoğraf-galerisi</div><div class="room-line"><span>#</span> anketler</div><div class="room-category voice-category">⌄ &nbsp; SES ODALARI <span>＋</span></div><div class="room-line"><span>◖</span> Oyun odası <i class="voice-members">4 kişi</i></div><div class="room-line"><span>◖</span> Müzik molası <i class="voice-members">2 kişi</i></div><div class="room-foot"><span class="online-dot"></span> 18 üye çevrimiçi <span>·</span> 6 sesli</div></div>
+    </section>
 
-        <!-- Gizlilik Politikası & İletişim -->
-        <div class="footer-legal" id="privacy">
-            <div class="legal-title">Gizlilik Politikası</div>
-            <div class="legal-text">
-                Rockly uygulaması olarak kullanıcılarımızın veri güvenliğine önem veriyoruz. Uygulamamıza kayıt olduğunuzda veya Google ile giriş yaptığınızda; profil oluşturma ve oturum doğrulama amacıyla temel bilgileriniz (e-posta, profil ismi) işlenmektedir.
-            </div>
-            <div class="legal-text">
-                Verileriniz kesinlikle üçüncü taraf kurumlarla izinsiz paylaşılmaz. Tüm veriler Google / Firebase altyapısı üzerinde güvenle muhafaza edilir.
-            </div>
+    <section class="use-cases section" aria-labelledby="use-cases-title">
+      <div class="use-heading"><span class="eyebrow">NEYE İHTİYACIN VARSA</span><h2 id="use-cases-title">Senin topluluğun,<br /><span>senin hikâyen.</span></h2></div>
+      <div class="use-grid">
+        <article class="use-card use-games"><span class="use-emoji">🎮</span><span class="use-kicker">EKİBİNİ TOPLA</span><h3>Oyun arkadaşları</h3><p>Maç öncesi plan yapın, ses odasında buluşun, zaferi sticker’larla kutlayın.</p><div class="use-tags"><span>Ses odası</span><span>Takım rolleri</span></div></article>
+        <article class="use-card use-creators"><span class="use-emoji">🎨</span><span class="use-kicker">ÜRET VE PAYLAŞ</span><h3>Yaratıcı topluluklar</h3><p>Fotoğrafları paylaşın, fikir alın ve çalışmalarınızı konulara göre kanallarda sergileyin.</p><div class="use-tags"><span>Medya</span><span>Galeri kanalı</span></div></article>
+        <article class="use-card use-friends"><span class="use-emoji">🫶</span><span class="use-kicker">YAKINLARINLA KAL</span><h3>Arkadaş grupları</h3><p>Özel sohbetlerde konuşun, görüntülü görüşün; küçük anları bile birlikte yaşayın.</p><div class="use-tags"><span>Özel sohbet</span><span>Görüntülü</span></div></article>
+        <article class="use-card use-clubs"><span class="use-emoji">📚</span><span class="use-kicker">ORTAK İLGİ ALANLARI</span><h3>Kulüpler ve topluluklar</h3><p>Üyeleri karşılayın, yetkileri paylaşın ve etkinlikleri anketlerle birlikte planlayın.</p><div class="use-tags"><span>Karşılama</span><span>Anket</span></div></article>
+      </div>
+    </section>
 
-            <div class="contact-box">
-                <b>E-posta İletişim & Destek:</b> <a href="mailto:rockkeyking52@gmail.com">rockkeyking52@gmail.com</a>
-            </div>
-        </div>
-    </div>
+    <section class="faq section" aria-labelledby="faq-title"><div class="faq-heading"><span class="eyebrow">MERAK EDİLENLER</span><h2 id="faq-title">Aklındaki <span>sorular.</span></h2></div><div class="faq-list">
+      <details class="faq-item"><summary>Rockly’de neler yapabilirim?<span>＋</span></summary><p>Özel sohbet edebilir, sunucularda metin ve ses odaları açabilir, sesli veya görüntülü konuşabilir, fotoğraf ve medya paylaşabilirsin. Sunucunu kanal, rol, izin, otomasyon, anket ve temalarla kendi tarzına göre düzenleyebilirsin.</p></details>
+      <details class="faq-item"><summary>Bir topluluğa nasıl katılırım?<span>＋</span></summary><p>Keşfet bölümünden ilgini çeken sunucuları bulabilir veya bir yöneticinin gönderdiği davet ve katılım bağlantısını kullanabilirsin.</p></details>
+      <details class="faq-item"><summary>Sunucumu kim yönetebilir?<span>＋</span></summary><p>Kurucu sunucunun yönetimini üstlenir; yetkili ve moderatörlere belirlediğin izinleri verebilirsin. Üyeler ise kendilerine açtığın kanallara ve özelliklere erişir.</p></details>
+      <details class="faq-item"><summary>Yeni üyelere otomatik karşılama yapılabilir mi?<span>＋</span></summary><p>Evet. Sunucuda karşılama kanalı ayarlayabilir; giriş ve çıkış bildirimlerinin hangi kanalda gösterileceğini seçebilirsin.</p></details>
+      <details class="faq-item"><summary>Uygulamayı nereden indirebilirim?<span>＋</span></summary><p>Rockly çok yakında Google Play Store’da yayınlanacak.</p></details>
+    </div></section>
 
-    <!-- Scriptler -->
-    <script>
-        // Koyu / Açık Tema Mantığı
-        function toggleTheme() {
-            const body = document.body;
-            const themeBtnText = document.getElementById('themeText');
-            const themeIcon = document.getElementById('themeIcon');
+    <section class="download section" id="indirme"><div class="download-card"><div class="download-copy"><span class="eyebrow">ÇOK YAKINDA</span><h2>Rockly’ye<br /><span>katılmaya hazır mısın?</span></h2><p>Rockly çok yakında Google Play Store’da! Yayınlandığında arkadaşlarınla bağlantı kurmaya başlayabilirsin. 💜</p></div><div class="download-action"><div class="button button-primary download-button" aria-label="Yakında Google Play Store’da yayınlanacak"><span aria-hidden="true">✨ &nbsp;</span>Yakında Play Store’da</div><small>Rockly, Google Play Store’da yayınlanmaya hazırlanıyor.</small></div></div></section>
+  </main>
 
-            body.classList.toggle('light-mode');
-
-            if (body.classList.contains('light-mode')) {
-                themeIcon.textContent = '☀️';
-                themeBtnText.textContent = 'Koyu Mod';
-            } else {
-                themeIcon.textContent = '🌙';
-                themeBtnText.textContent = 'Açık Mod';
-            }
-        }
-
-        // Deep Linking & Davet Kodu Mantığı
-        window.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const code = urlParams.get('code');
-
-            if (code) {
-                // UI Güncellemeleri
-                document.getElementById('inviteCard').style.display = 'block';
-                document.getElementById('serverCodeDisplay').textContent = code;
-
-                const openAppBtn = document.getElementById('openAppBtn');
-                const appPackageName = "com.rockly"; // build.gradle dosyanızdaki paket adı
-
-                // Android Chrome engeline takılmayan resmi Intent URL formatı
-                const appIntentUrl = `intent://join/${code}#Intent;scheme=rockly;package=${appPackageName};end;`;
-
-                openAppBtn.href = appIntentUrl;
-                openAppBtn.style.display = 'inline-flex';
-
-                // Otomatik olarak uygulamayı açmayı dene
-                setTimeout(() => {
-                    window.location.href = appIntentUrl;
-                }, 500);
-            }
-        });
-    </script>
+  <footer class="footer"><a class="brand" href="#anasayfa"><span class="brand-mark">R</span>rockly<span class="brand-dot">.</span></a><span>Güzel sohbetler, güzel insanlarla başlar. 💜</span><a class="footer-contact" href="mailto:rockkeyking52@gmail.com">İletişim</a><nav class="legal-links" aria-label="Yasal bilgiler"><a href="child-safety.html">Çocuk güvenliği</a><a href="delete-account.html">Hesabı sil</a><a href="terms.html">Kullanım koşulları</a><a href="privacy.html">Gizlilik</a></nav><a href="#anasayfa">Yukarı çık ↑</a></footer>
+  <script src="main.js"></script>
 </body>
 </html>
