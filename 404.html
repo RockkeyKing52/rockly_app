@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rockly</title>
+  <script>
+    // rockly.tr/KOD davet bağlantısını ana sayfaya taşır
+    const invite = location.pathname.match(/^\/([A-Za-z0-9]{20})\/?$/);
+    if (invite) location.replace('/?code=' + invite[1]);
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <p class="wrap" style="padding-top:80px;text-align:center">Sayfa bulunamadı. <a href="/"><strong>Rockly ana sayfa</strong></a></p>
+</body>
+</html>
