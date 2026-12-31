@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rockly",
+      "sha256_cert_fingerprints": ["E4:2B:52:6A:EC:8F:15:9F:7D:D4:86:77:4A:83:CA:7B:67:B9:94:3C:E2:69:F4:51:FC:A8:D1:0B:16:16:BF:4B"]
+    }
+  }
+]
