@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1a0038" />
+  <meta name="description" content="Rockly ile arkadaşlarınla sohbet et, topluluğunu kur ve kendi alanını yarat." />
+  <title>Rockly - Konuş, Oyna, Takıl</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon.png" />
+  <meta property="og:site_name" content="Rockly" />
+  <meta property="og:title" content="Rockly - Konuş, Oyna, Takıl" />
+  <meta property="og:description" content="Rockly ile arkadaşlarınla sohbet et, topluluğunu kur ve kendi alanını yarat." />
+  <meta property="og:image" content="https://rockly.tr/assets/favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Rockly",
+    "alternateName": ["Rockly"],
+    "url": "https://rockly.tr/"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+
+<body>
+<header class="topbar"><a class="brand" href="#anasayfa"><img src="assets/favicon.png" alt="" width="36" height="36" /><span>Rockly</span></a><nav>
+<a href="#sohbet" data-en="Chat">Sohbet</a><a href="#sunucu" data-en="Servers">Sunucular</a><a href="#oyun" data-en="Games">Oyunlar</a><a href="#guvenlik" data-en="Safety">Güvenlik</a>
+</nav><button id="language-toggle" type="button" aria-label="Switch to English">EN</button></header><main>
+<div class="invite wrap" id="invite" hidden><span data-en="You were invited to a server. In the app, choose “Join with invite” and enter this code:">Bir sunucuya davet edildin. Uygulamada “Davetle katıl” seçeneğine bu kodu yaz:</span><strong id="invite-code"></strong><a class="button" id="invite-open" data-en="Open in app" hidden>Uygulamada aç</a></div>
+<section class="hero wrap" id="anasayfa"><div>
+<span class="eyebrow" data-en="Coming soon to Google Play">Çok yakında Google Play’de</span>
+<h1><span data-en="Come together.">Bir araya gel.</span><br /><em data-en="Find your rhythm.">Kendi ritmini bul.</em></h1>
+<p class="lead" data-en="Private chats, community servers, voice and video calls, games with friends. All in Rockly.">Özel sohbetler, topluluk sunucuları, sesli ve görüntülü aramalar, arkadaşlarla oyunlar. Hepsi Rockly’de.</p>
+<div class="actions"><a class="button" href="#sohbet" data-en="Explore features">Özellikleri keşfet</a><a class="button ghost" href="#indirme" data-en="Download">İndirme</a></div></div>
+<div class="phone" aria-hidden="true"><div class="phone-top"><img src="assets/favicon.png" alt="" width="36" height="36" /><div><b data-en="Night Crew">Gece Tayfası</b><small># <span data-en="general-chat">genel-sohbet</span></small></div></div>
+<div class="msg"><i>M</i><div><b>mert</b><p data-en="Chess tonight? ♟️">Akşam satranç var mı? ♟️</p></div></div>
+<div class="msg"><i class="pink">L</i><div><b>lina</b><p data-en="I’m in! Meet in the voice room ✨">Ben varım! Ses odasında buluşalım ✨</p><span class="react">💜 3</span></div></div>
+<div class="voice">🎙️ <span data-en="Voice room · 4 people">Ses odası · 4 kişi</span><u></u><u></u><u></u><u></u><u></u></div>
+<div class="input" data-en="Write a message…">Mesaj yaz…</div></div></section>
+<section class="wrap" id="sohbet">
+<div class="head"><span class="eyebrow" data-en="CHAT">SOHBET</span><h2 data-en="Every way <em>to talk.</em>">Konuşmanın <em>her hali.</em></h2></div>
+<div class="grid three">
+<article class="card"><span class="icon" aria-hidden="true">💬</span><h3 data-en="Private chats">Özel sohbetler</h3><p data-en="Add friends, chat one-to-one, reply and react, and edit what you sent.">Arkadaş ekle, birebir yazış, mesajlara yanıt ve ifade bırak, gönderdiğini düzenle.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🎙️</span><h3 data-en="Voice notes and media">Sesli mesaj ve medya</h3><p data-en="Voice notes up to 1 minute, plus photo, video and file sharing.">1 dakikaya kadar sesli not; fotoğraf, video ve dosya paylaşımı.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🎨</span><h3 data-en="Photo and video editor">Fotoğraf ve video düzenleyici</h3><p data-en="Crop, draw, add text, filters and effects before you send.">Göndermeden önce kırp, çiz, yazı ekle, filtre ve efekt uygula.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">✨</span><h3 data-en="Stickers and Çakıl emojis">Sticker ve Çakıl emojiler</h3><p data-en="Create your own stickers, keep favorites and use Rockly’s own emojis.">Kendi sticker’ını oluştur, favorilerini sakla ve Rockly’ye özel emojileri kullan.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">📞</span><h3 data-en="Voice and video calls">Sesli ve görüntülü arama</h3><p data-en="Noise suppression, and a call bubble so you can browse while talking.">Gürültü engelleme ve küçük arama balonu ile konuşurken uygulamada gezin.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">📌</span><h3 data-en="Pin and favorite">Sabitle ve favorile</h3><p data-en="Pin important messages and favorite the servers and chats you love.">Önemli mesajları sabitle, sevdiğin sunucu ve sohbetleri favorilere al.</p></article>
+</div></section>
+<section class="wrap" id="sunucu">
+<div class="head"><span class="eyebrow" data-en="SERVERS">SUNUCULAR</span><h2 data-en="Your space, <em>your rules.</em>">Senin alanın, <em>senin kuralların.</em></h2><p data-en="From a group of friends to large communities.">Arkadaş grubundan büyük topluluklara kadar.</p></div>
+<div class="grid four">
+<article class="card"><span class="icon" aria-hidden="true">#️⃣</span><h3 data-en="Channels and categories">Kanallar ve kategoriler</h3><p data-en="Group text, voice and game channels into categories and drag to reorder.">Metin, ses ve oyun kanallarını kategorilere ayır, sürükleyerek sırala.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🛡️</span><h3 data-en="Roles and permissions">Roller ve izinler</h3><p data-en="Create your own roles and set channel permissions per role or member.">Kendi rollerini oluştur; rol ya da üye bazında kanal izinlerini ayarla.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">📊</span><h3 data-en="Polls">Anketler</h3><p data-en="Collect votes and hide the voters if you like.">Oy topla; istersen oy verenleri gizle.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🎁</span><h3 data-en="Giveaways">Çekilişler</h3><p data-en="Run giveaways and reward winners with a role.">Sunucunda çekiliş düzenle, kazananlara rol ver.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">👋</span><h3 data-en="Automation">Otomasyon</h3><p data-en="Join and leave messages, a welcome channel and an automatic role.">Giriş-çıkış mesajları, karşılama kanalı ve yeni üyeye otomatik rol.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🧰</span><h3 data-en="Moderation">Moderasyon</h3><p data-en="Slow mode, mutes, bans, appeals and server logs.">Yavaş mod, susturma, yasaklama, itiraz ve sunucu kayıtları.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">📁</span><h3 data-en="Templates and folders">Şablonlar ve klasörler</h3><p data-en="Start from a ready template and sort your servers into colored folders.">Hazır şablonla hızlıca sunucu kur, sunucularını renkli klasörlerde topla.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🧭</span><h3 data-en="Discover and invite">Keşfet ve davet</h3><p data-en="Explore public servers, or join with an invite code or link.">Açık sunucuları keşfet, davet koduyla veya bağlantıyla katıl.</p></article>
+</div></section>
+<section class="wrap" id="oyun"><div class="panel">
+<div class="head"><span class="eyebrow" data-en="GAMES">OYUNLAR</span><h2 data-en="Play while <em>you chat.</em>">Sohbet ederken <em>oyna.</em></h2><p data-en="Add a game channel, open a table, invite friends and talk in the same room.">Sunucuna oyun kanalı ekle, masa kur, arkadaşlarını davet et ve aynı odada konuş.</p></div>
+<div class="games">
+<div><span aria-hidden="true">❌</span><b data-en="Tic-tac-toe">XOX</b></div><div><span aria-hidden="true">🔴</span><b data-en="Connect four">4’lü</b></div><div><span aria-hidden="true">♟️</span><b data-en="Chess">Satranç</b></div><div><span aria-hidden="true">⚫</span><b data-en="Reversi">Reversi</b></div>
+</div></div></section>
+<section class="wrap" id="guvenlik">
+<div class="head"><span class="eyebrow" data-en="SAFETY">GÜVENLİK</span><h2 data-en="Your privacy, <em>your call.</em>">Gizliliğin <em>sende.</em></h2><p data-en="Rockly shows no ads and does not sell your data.">Rockly reklam göstermez ve verilerini satmaz.</p></div>
+<div class="grid four">
+<article class="card"><span class="icon" aria-hidden="true">🔐</span><h3 data-en="App lock">Uygulama kilidi</h3><p data-en="Ask for a 6-digit PIN when Rockly opens.">Rockly açılırken 6 haneli PIN iste.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🚫</span><h3 data-en="Screenshot protection">Ekran görüntüsü koruması</h3><p data-en="Block screenshots and recording on both sides of a private chat.">Birebir sohbette iki tarafın da ekran görüntüsü ve kaydını engelle.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">📱</span><h3 data-en="Active sessions">Açık oturumlar</h3><p data-en="See which devices are signed in to your account.">Hesabının hangi cihazlarda açık olduğunu gör.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">✋</span><h3 data-en="Block and report">Engelle ve bildir</h3><p data-en="Block people who bother you and report rule breakers.">Rahatsız eden kişileri engelle, kuralları ihlal edenleri bildir.</p></article>
+</div></section>
+<section class="wrap">
+<div class="head"><span class="eyebrow" data-en="MADE FOR YOU">SANA ÖZEL</span><h2 data-en="Make Rockly <em>yours.</em>">Rockly’yi <em>kendine benzet.</em></h2></div>
+<div class="grid five">
+<article class="card"><span class="icon" aria-hidden="true">🖼️</span><h3 data-en="Profile banner">Profil bannerı</h3><p data-en="Pick a photo or color, then crop and zoom.">Fotoğraf ya da renk seç; kırp ve yakınlaştır.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🟢</span><h3 data-en="Status">Durum</h3><p data-en="Online, Idle, Do not disturb or Invisible.">Aktif, Boşta, Rahatsız etmeyin veya Görünmez.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🔁</span><h3 data-en="Multiple accounts">Çoklu hesap</h3><p data-en="Switch between accounts quickly.">Hesaplar arasında hızlıca geçiş yap.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">💾</span><h3 data-en="My storage">Depolamam</h3><p data-en="See your uploads and delete what you want.">Yüklediğin dosyaları gör ve dilediğini sil.</p></article>
+<article class="card"><span class="icon" aria-hidden="true">🌍</span><h3 data-en="3 languages">3 dil</h3><p data-en="Turkish, English and German.">Türkçe, İngilizce ve Almanca.</p></article>
+</div>
+<div class="panel themes">
+<h3 data-en="10 app themes">10 uygulama teması</h3>
+<div>
+<span><i style="background:#323338"></i><b data-en="Default">Ana</b></span><span><i style="background:#101215"></i><b data-en="Black">Siyah</b></span><span><i style="background:#0d0714"></i><b data-en="Dark">Koyu</b></span><span><i style="background:#f4f4f7"></i><b data-en="Light">Açık</b></span><span><i style="background:#b32632"></i><b data-en="Red">Kırmızı</b></span><span><i style="background:#ba5100"></i><b data-en="Orange">Turuncu</b></span><span><i style="background:#756000"></i><b data-en="Yellow">Sarı</b></span><span><i style="background:#287844"></i><b data-en="Green">Yeşil</b></span><span><i style="background:#255fa8"></i><b data-en="Blue">Mavi</b></span><span><i style="background:#555b63"></i><b data-en="Gray">Gri</b></span>
+</div></div></section>
+<section class="wrap narrow">
+<div class="head"><span class="eyebrow" data-en="GOOD TO KNOW">MERAK EDİLENLER</span><h2 data-en="Your <em>questions.</em>">Aklındaki <em>sorular.</em></h2></div>
+<details><summary data-en="What can I do on Rockly?">Rockly’de neler yapabilirim?</summary><p data-en="Chat privately, build servers, talk by voice or video, share media and play games with friends.">Özel sohbet edebilir, sunucu kurabilir, sesli ve görüntülü konuşabilir, medya paylaşabilir ve arkadaşlarınla oyun oynayabilirsin.</p></details><details><summary data-en="How do I join a community?">Bir topluluğa nasıl katılırım?</summary><p data-en="Pick a server in Discover, or use an invite code or link you were sent.">Keşfet bölümünden bir sunucu seçebilir veya sana gönderilen davet kodu ya da bağlantısını kullanabilirsin.</p></details><details><summary data-en="Who can manage my server?">Sunucumu kim yönetebilir?</summary><p data-en="You, as the owner. You can give others permissions through roles, or transfer ownership.">Kurucu olarak sen. İstersen rollerle başkalarına belirlediğin izinleri verebilir, sahipliği de devredebilirsin.</p></details><details><summary data-en="Where can I download the app?">Uygulamayı nereden indirebilirim?</summary><p data-en="Rockly is coming soon to the Google Play Store.">Rockly çok yakında Google Play Store’da yayınlanacak.</p></details>
+</section>
+<section class="wrap" id="indirme"><div class="panel download"><img src="assets/favicon.png" alt="Rockly" width="120" height="120" />
+<h2 data-en="Ready for <em>Rockly?</em>">Rockly’ye <em>hazır mısın?</em></h2>
+<p data-en="We are getting ready to launch on the Google Play Store.">Google Play Store’da yayınlanmaya hazırlanıyoruz.</p>
+<span class="button soon" data-en="✨ Coming soon to Play Store">✨ Yakında Play Store’da</span>
+</div></section></main>
+<footer class="footer"><a class="brand" href="#anasayfa"><img src="assets/favicon.png" alt="" width="36" height="36" /><span>Rockly</span></a><span data-en="Great conversations start with great people. 💜">Güzel sohbetler, güzel insanlarla başlar. 💜</span><a class="footer-contact" href="mailto:rockkeyking52@gmail.com" data-en="Contact">İletişim</a><nav class="legal-links" aria-label="Yasal bilgiler"><a href="child-safety.html" data-en="Child Safety">Çocuk güvenliği</a><a href="delete-account.html" data-en="Delete Account">Hesabı sil</a><a href="terms.html" data-en="Terms of Service">Kullanım koşulları</a><a href="privacy.html" data-en="Privacy">Gizlilik</a></nav><a href="#anasayfa" data-en="Back to top ↑">Yukarı çık ↑</a></footer>
+  <script src="main.js?v=3"></script>
+</body>
+</html>
